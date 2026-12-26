@@ -13,7 +13,7 @@ The goal of this project is to learn how to apply modern code quality and safety
 * **Testing suite**: xUnit
 
 ### AI coding disclosure
-No agentic coding was used for this project. All code was either written by my or copied from stack overflow ;P.
+No agentic coding was used for this project. All code was either written by me or copied from stack overflow ;P.
 
 ## Building and launching the project
 
