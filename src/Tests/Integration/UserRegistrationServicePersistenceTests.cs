@@ -28,18 +28,23 @@ public class UserRegistrationServicePersistenceTests : IDisposable
     [Fact]
     public async Task RegisterAsync_ValidRequest_PersistsUserAccountToSqlite()
     {
-        var service = new UserRegistrationService(_dbContext);
-        var request = new RegisterUserRequest("alice", "sample-public-key");
+        // Given
+        var repository = new UserRegistrationRepository(_dbContext);
+        var service = new UserRegistrationService(repository);
+        var request = new RegisterUserRequest("Test", "test-public-key");
 
+        // When
         var result = await service.RegisterAsync(request);
 
+        // Then
         Assert.True(result.Success);
+        Assert.Null(result.Error);
         Assert.NotNull(result.User);
 
         var saved = await _dbContext.Users.SingleOrDefaultAsync(u => u.Id == result.User!.Id);
         Assert.NotNull(saved);
-        Assert.Equal("alice", saved!.Username);
-        Assert.Equal("sample-public-key", saved.PublicKey);
+        Assert.Equal("Test", saved!.Username);
+        Assert.Equal("test-public-key", saved.PublicKey);
     }
 
     public void Dispose()
