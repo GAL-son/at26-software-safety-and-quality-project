@@ -7,7 +7,7 @@ namespace Web.Services;
 
 public sealed record RegisterUserResult(bool Success, string? Error = null, UserAccount? User = null);
 
-public class UserRegistrationService(AppDbContext dbContext)
+public class UserRegistrationService(IUserRegistrationRepository repository)
 {
     public Task<RegisterUserResult> RegisterAsync(RegisterUserRequest request)
     {
