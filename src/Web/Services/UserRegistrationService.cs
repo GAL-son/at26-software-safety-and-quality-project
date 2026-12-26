@@ -10,6 +10,12 @@ public class UserRegistrationService
 {
     public Task<RegisterUserResult> RegisterAsync(RegisterUserRequest request)
     {
-        throw new NotImplementedException();
+        var user = new UserAccount
+        {
+            Username = request.Username.Trim(),
+            PublicKey = request.PublicKey.Trim()
+        };
+
+        return Task.FromResult(new RegisterUserResult(true, null, user));
     }
 }
