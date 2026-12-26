@@ -1,4 +1,5 @@
 using System;
+using Web.Data;
 using Web.Models;
 using Web.Models.DTO;
 
@@ -6,7 +7,7 @@ namespace Web.Services;
 
 public sealed record RegisterUserResult(bool Success, string? Error = null, UserAccount? User = null);
 
-public class UserRegistrationService
+public class UserRegistrationService(AppDbContext dbContext)
 {
     public Task<RegisterUserResult> RegisterAsync(RegisterUserRequest request)
     {
