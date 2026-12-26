@@ -9,7 +9,7 @@ public sealed record RegisterUserResult(bool Success, string? Error = null, User
 
 public class UserRegistrationService(IUserRegistrationRepository repository)
 {
-    public Task<RegisterUserResult> RegisterAsync(RegisterUserRequest request)
+    public async Task<RegisterUserResult> RegisterAsync(RegisterUserRequest request, CancellationToken cancellationToken = default)
     {
         var user = new UserAccount
         {
@@ -17,6 +17,8 @@ public class UserRegistrationService(IUserRegistrationRepository repository)
             PublicKey = request.PublicKey.Trim()
         };
 
-        return Task.FromResult(new RegisterUserResult(true, null, user));
+        await repository.AddAsync(user, cancellationToken);
+
+        return new RegisterUserResult(true, null, user);
     }
 }
