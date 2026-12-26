@@ -109,3 +109,6 @@ $RECYCLE.BIN/
 *.msp
 *.lnk
 .DS_Store
+
+# Local databases
+*.db
