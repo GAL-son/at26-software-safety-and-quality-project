@@ -27,12 +27,30 @@ bld/
 project.lock.json
 project.fragment.lock.json
 artifacts/
+appsettings.*.json
+!appsettings.Development.json
+!appsettings.json
+secrets.json
+*.scmp
+*.rdp
+*.sap
+*.mdf
+*.ldf
+*.dacpac
+*.bak
 
 # ASP.NET Scaffolding
 ScaffoldingReadMe.txt
 
 # NuGet Packages
 *.nupkg
+*.nupkg
+**/packages/*
+!**/packages/build/
+project.lock.json
+project.assets.json
+*.nuget.props
+*.nuget.targets
 # NuGet Symbol Packages
 *.snupkg
 
@@ -50,8 +68,44 @@ CodeCoverage/
 # MSTest test Results
 [Tt]est[Rr]esult*/
 [Bb]uild[Ll]og.*
+*_[Ll]oad[Tt]est.csproj
+*_[Tt]est[Cc]onfig.json
+coverage*.json
+coverage*.xml
+*.coverage
+*.coveragexml
+TestResults/
 
 # NUnit
 *.VisualState.xml
 TestResult.xml
 nunit-*.xml
+
+# Visual Studio / Rider / VS Code
+.vs/
+.vscode/
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.userprefs
+*.csproj.user
+*.dbmdl
+*.jfm
+*.pfx
+*.publishxml
+*.pubxml
+
+# Windows & macOS system files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+*.lnk
+.DS_Store
